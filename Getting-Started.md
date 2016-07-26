@@ -1,3 +1,14 @@
+# Table of Contents
+- [Requirements](#requirements)
+- [Setup](#setup)
+  * [Install some dependent packages (ecl-geometry and MoveIt!)](#install-some-dependent-packages--ecl-geometry-and-moveit--)
+  * [Grab the hlpr_manipulation package](#grab-the-hlpr-manipulation-package)
+  * [Grab the wpi_jaco packages](#grab-the-wpi-jaco-packages)
+  * [Grab external messages](#grab-external-messages)
+  * [Build the workspace](#build-the-workspace)
+- [Launch MoveIt! pipeline](#launch-moveit--pipeline)
+- [Testing MoveIt! using Rviz](#testing-moveit--using-rviz)
+
 # Requirements
 
 - Ubuntu 14.04 Trusty (this is the only distro we've tested on so far)
