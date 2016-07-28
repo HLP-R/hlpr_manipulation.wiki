@@ -2,10 +2,10 @@
 - [Requirements](#requirements)
 - [Setup](#setup)
   * [Install some dependent packages (ecl-geometry and MoveIt!)](#install-some-dependent-packages--ecl-geometry-and-moveit--)
+  * [Get TracIK](#get-tracik)
   * [Grab the hlpr_manipulation package](#grab-the-hlpr-manipulation-package)
   * [Grab the wpi_jaco packages](#grab-the-wpi-jaco-packages)
   * [Grab external messages](#grab-external-messages)
-  * [Get TracIK](#get-tracik)
   * [Build the workspace](#build-the-workspace)
 - [Launch MoveIt! pipeline](#launch-moveit--pipeline)
 - [Testing MoveIt! using Rviz](#testing-moveit--using-rviz)
@@ -22,6 +22,12 @@ This assumes you are continuing from the installation from the Stanley wiki.
 ## Install some dependent packages (ecl-geometry and MoveIt!)
 1. `sudo apt-get install ros-indigo-ecl-geometry`
 2. `sudo apt-get install ros-indigo-moveit-full`
+
+## Get TracIK
+1. Download tracIK from the git repo. Suggest putting it under ~/Software
+  - `git clone https://bitbucket.org/traclabs/trac_ik.git`
+2. "Install" the package
+  - `ln -s ~/Software/trac_ik ~/vector_ws/src`
 
 ## Grab the hlpr_manipulation package
 1. Clone the hlpr_manipulation package
@@ -49,12 +55,6 @@ Get the `wpi_jaco` packages [repo](https://github.com/GT-RAIL/wpi_jaco)
   - `ln -s ~/Software/rail_manipulation_msgs/ ~/vector_ws/src/`
   - `ln -s ~/Software/stanley/robotiq_85_gripper/robotiq_85_msgs/ ~/vector_ws/src/`
     - Note: We're only installing the `robotiq_85_msgs` from the robotiq_85_gripper repo
-
-## Get TracIK
-1. Download tracIK from the git repo. Suggest putting it under ~/Software
-  - `git clone https://bitbucket.org/traclabs/trac_ik.git`
-2. "Install" the package
-  - `ln -s ~/Software/trac_ik ~/vector_ws/src`
 
 ## Build the workspace
 Note: You need to resource your bashrc or just open up a new terminal after install MoveIt!
