@@ -5,6 +5,7 @@
   * [Grab the hlpr_manipulation package](#grab-the-hlpr-manipulation-package)
   * [Grab the wpi_jaco packages](#grab-the-wpi-jaco-packages)
   * [Grab external messages](#grab-external-messages)
+  * [Get TracIK](#get-tracik)
   * [Build the workspace](#build-the-workspace)
 - [Launch MoveIt! pipeline](#launch-moveit--pipeline)
 - [Testing MoveIt! using Rviz](#testing-moveit--using-rviz)
