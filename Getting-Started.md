@@ -49,10 +49,11 @@ Get the `wpi_jaco` packages [repo](https://github.com/GT-RAIL/wpi_jaco)
   - `ln -s ~/Software/stanley/robotiq_85_gripper/robotiq_85_msgs/ ~/vector_ws/src/`
     - Note: We're only installing the `robotiq_85_msgs` from the robotiq_85_gripper repo
 
-## Update TracIK
-- Go to the 3rd party package location: `cd ~/vector_v1/vector_common/vector_third_party/`
-- Delete the outdated TracIK package: `rm -r trac_ik`
-- Download the newest version from the git repo: `git clone https://bitbucket.org/traclabs/trac_ik.git`
+## Get TracIK
+1. Download tracIK from the git repo. Suggest putting it under ~/Software
+  - `git clone https://bitbucket.org/traclabs/trac_ik.git`
+2. "Install" the package
+  - `ln -s ~/Software/trac_ik ~/vector_ws/src`
 
 ## Build the workspace
 Note: You need to resource your bashrc or just open up a new terminal after install MoveIt!
