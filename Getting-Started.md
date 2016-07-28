@@ -76,6 +76,7 @@ The launch file is located: `~/vector_ws/src/hlpr_manipulation/hlpr_wpi_jaco_mov
   - `roslaunch hlpr_wpi_jaco_moveit_config hlpr_wpi_jaco_simple_moveit.launch`
 
 # Testing MoveIt! using Rviz
+Note: this won't work until you go and finish installing the [Simulation stack](https://github.com/HLP-R/hlpr_simulator/wiki/Getting%20Started).  Go do that now...
 Read how to use MoveIt! plugin if not familiar [tutorial](http://docs.ros.org/jade/api/moveit_ros_visualization/html/doc/tutorial.html)
 1. Run rviz
   - `rosrun rviz rviz`
