@@ -2,7 +2,6 @@
 - [Requirements](#requirements)
 - [Setup](#setup)
   * [Install some dependent packages (ecl-geometry and MoveIt!)](#install-some-dependent-packages--ecl-geometry-and-moveit--)
-  * [Get TracIK](#get-tracik)
   * [Grab the hlpr_manipulation package](#grab-the-hlpr-manipulation-package)
   * [Grab the wpi_jaco packages](#grab-the-wpi-jaco-packages)
   * [Grab external messages](#grab-external-messages)
@@ -22,12 +21,7 @@ This assumes you are continuing from the installation from the Stanley wiki.
 ## Install some dependent packages (ecl-geometry and MoveIt!)
 1. `sudo apt-get install ros-indigo-ecl-geometry`
 2. `sudo apt-get install ros-indigo-moveit-full`
-
-## Get TracIK
-1. Download tracIK from the git repo. Suggest putting it under ~/Software
-  - `git clone https://bitbucket.org/traclabs/trac_ik.git`
-2. "Install" the package
-  - `ln -s ~/Software/trac_ik ~/vector_ws/src`
+3. `sudo apt-get install ros-indigo-trac-ik`
 
 ## Grab the hlpr_manipulation package
 1. Clone the hlpr_manipulation package
