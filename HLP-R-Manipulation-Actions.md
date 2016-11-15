@@ -70,7 +70,10 @@ in progress...
 This package was designed to be added to, so that we have a shared base of reusable manipulation actions that are easy to call from other ROS packages.  Instructions for adding new common actions and new arm preset poses are included below.
 
 ### Adding a New Common Action
-in progress...
+1. Define a new action message and add it to [rail_manipulation_msgs](https://github.com/GT-RAIL/rail_manipulation_msgs).  There are plenty of examples in the action directory.  Consider also including a string in the feedback message to report the status of the action.
+2. Add a new action server to the hlpr_manipulation_actions package in the [common_actions.cpp](https://github.com/HLP-R/hlpr_manipulation/blob/master/hlpr_manipulation_actions/src/common_actions.cpp) source file.  Include the implementation of the action in the callback function of your new action server.  Consider publishing text feedback at each stage of action execution, as these tend to be very linear in nature.  Add any action clients, service clients, and topic subscriptions that your new action needs in the constructor CommonActions().
+3. Build the package with `catkin_make` and make sure your new action runs correctly.
+4. Commit it to the [hlpr_manipulation](https://github.com/HLP-R/hlpr_manipulation) repository using a pull request so that travis continuous integration can make sure the build isn't broken.
 
 ### Adding a New Preset Arm Pose
 in progress...
