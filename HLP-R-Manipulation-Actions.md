@@ -10,16 +10,19 @@ HLP-R Manipulation Actions mainly uses [rail_manipulation_msgs](https://github.c
   * [primitive_actions](#primitive_actions)
  * [Launch Instructions](#launch-instructions)
  * [Examples](#examples)
+ * [Contributing](#contributing)
+  * [Adding a New Common Action](#adding-a-new-common-action)
+  * [Adding a New Preset Arm Pose](#adding-a-new-preset-arm-pose)
 
 ## ROS Nodes
 
 ### hlpr_moveit_wrapper
-This node wraps common MoveIt! calls.  It comprises of the basic functionality that [common_actions](#common_actions) and [primitive_actions](#primitive_actions) build on, but it can also be used standalone for basic motion planning.  Relevant action servers, topics, and services are as follows:
+This node wraps common MoveIt! calls.  It comprises of the basic functionality that [common_actions](#common_actions) and [primitive_actions](#primitive_actions) build on, but it can also be used standalone for basic motion planning.  Relevant parameters, action servers, topics, and services are as follows:
  * **Action Servers**
   * `hlpr_moveit_wrapper/move_to_pose`([rail_manipulation_msgs/MoveToPose](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/MoveToPose.action))  
- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; plan and move to a task-space pose (end-effector pose)
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; plan and move to a task-space pose. Takes an end-effector target pose as input, and includes optional specification of maximum planning time, and a maximum allowed joint state difference between the start and end pose (useful for enforcing the arm to not flip elbow/shoulder configurations).
   * `hlpr_moveit_wrapper/move_to_joint_pose`([rail_manipulation_msgs/MoveToJointPose](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/MoveToJointPose.action))  
- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; plan and move to a joint pose
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; plan and move to a joint pose. Takes a joint angle target as input, and includes optional specification of maximum planning time.
  * **Published Topics**
   * `hlpr_moveit_wrapper/computed_trajectory`([moveit_msgs/DisplayTrajectory](http://docs.ros.org/api/moveit_msgs/html/msg/DisplayTrajectory.html))  
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; trajectory visualization (for debugging)
@@ -40,11 +43,31 @@ This node wraps common MoveIt! calls.  It comprises of the basic functionality t
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; enable collisions on gripper (used after `hlpr_moveit_wrapper/prepare_grasp`)
 
 ### common_actions
+This node provides action server implementations of commonly used manipulation actions, such as pick, place, store, readying the arm, and retracting the arm.  If you have other reusable manipulation actions, please add them to this node with their own action servers (see [Adding a New Common Action](#adding-a-new-common-action) below).  Relevant parameters, action servers, topics, and services are as follows:
+* **Action Servers**
+  * `hlpr_manipulation/common_actions/arm_action`([rail_manipulation_msgs/Arm](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/Arm.action))  
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Arm movement (with obstacle avoidance) to preset joint poses. This includes the READY action which moves the arm to the Kinova-specified home position, and the RETRACT action which tucks the arm out of the way of the camera for navigation or unobstructed sensing. The action is specified as input to the action server, using constants defined in the Arm.action file.  Provides text feedback as the action is executing.  If you have a new preset pose to add, see the [Adding a New Preset Arm Pose](#adding-a-new-preset-arm-pose) section below.
+  * `hlpr_manipulation/common_actions/pickup`([rail_manipulation_msgs/Pickup](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/Pickup.action))  
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Performs a pick up (or a grasp) at the specified pose.  The arm will move the end-effector to the approach angle specified by the input pose, open the gripper, disable collisions for the gripper, move along the approach angle to the input pose, close the gripper, optionally attach a collision object to the gripper, optionally lift the object a short distance, optionally verify that an object is in the gripper, and reactivate gripper collisions.  The result reports whether a motion plan could be found and executed (executionSuccess), and whether the entire action succeeded (success) (i.e., whether the gripper is holding an object at the end of the pick up action).  Provides text feedback as the action is executing.
+  * `hlpr_manipulation/common_actions/store`([rail_manipulation_msgs/Store](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/Store.action))  
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Performs a store action (an inaccurate place, essentially an object drop) at a given end-effector pose.  The arm plans to just above the store pose, lowers the object, and opens the gripper.  Provides text feedback as the action is executing.
+  * `hlpr_manipulation/common_actions/lift`([rail_manipulation_msgs/Lift](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/Lift.action))  
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Raise the end-effector a short distance.  Optionally used by `hlpr_manipulation/common_actions/pickup`, but it's also included here for standalone use (I'd recommend using [primitive_actions](#primitive_actions) instead, and should eventually update pickup to do the same...).
 
 ### primitive_actions
+
 
 ## Launch Instructions
 in progress...
 
 ## Examples
+in progress...
+
+## Contributing
+This package was designed to be added to, so that we have a shared base of reusable manipulation actions that are easy to call from other ROS packages.  Instructions for adding new common actions and new arm preset poses are included below.
+
+### Adding a New Common Action
+in progress...
+
+### Adding a New Preset Arm Pose
 in progress...
