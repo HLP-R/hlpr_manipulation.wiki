@@ -8,6 +8,8 @@ HLP-R Manipulation Actions mainly uses [rail_manipulation_msgs](https://github.c
   * [hlpr_moveit_wrapper](#hlpr_moveit_wrapper)
   * [common_actions](#common_actions)
   * [primitive_actions](#primitive_actions)
+ * [Launch Instructions](#launch-instructions)
+ * [Examples](#examples)
 
 ## ROS Nodes
 
@@ -41,3 +43,8 @@ This node wraps common MoveIt! calls.  It comprises of the basic functionality t
 
 ### primitive_actions
 
+## Launch Instructions
+in progress...
+
+## Examples
+in progress...
