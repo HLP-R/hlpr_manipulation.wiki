@@ -55,7 +55,10 @@ This node provides action server implementations of commonly used manipulation a
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Raise the end-effector a short distance.  Optionally used by `hlpr_manipulation/common_actions/pickup`, but it's also included here for standalone use (I'd recommend using [primitive_actions](#primitive_actions) instead, and should eventually update pickup to do the same...).
 
 ### primitive_actions
-
+This node provides action server implementations of basic motion primitives, such as moving a set distances in a Cartesian direction or rotating a set angle about a Cartesian axis.  Relevant parameters, action servers, topics, and services are as follows:
+ * Action Servers
+  * `hlpr_manipulation/primitive_action`([rail_manipulation_msgs/Primitive](https://github.com/GT-RAIL/rail_manipulation_msgs/blob/develop/action/Primitive.action))  
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Plan and execute a Cartesian primitive action.  Specify a primitive_type (TRANSLATION or ROTATION), an axis (X_AXIS, Y_AXIS, or Z_AXIS), and a distance (m for translation, rad for rotation).  Returns a percentage of how much of the distance was successfully executed.  Provides text feedback as the action is executing.
 
 ## Launch Instructions
 in progress...
