@@ -23,11 +23,14 @@ This assumes you are continuing from the installation from the Stanley wiki.
 2. `sudo apt-get install ros-indigo-moveit-full`
 3. `sudo apt-get install ros-indigo-trac-ik`
 
-## Grab the hlpr_manipulation package
+## Grab the hlpr_manipulation package and its dependencies
 1. Clone the hlpr_manipulation package
 2. Add the hlpr_manipulation package to your catkin_ws
   - `ln -s ~/Software/HLP-R/hlpr_manipulation/ ~/vector_ws/src/`
-3. Run `catkin_make` on your workspace
+3. RAIL_messages [repo](https://github.com/GT-RAIL/rail_manipulation_msgs)
+  - `user@computer:~/Software$ git clone https://github.com/GT-RAIL/rail_manipulation_msgs.git`
+  - `ln -s ~/Software/HLP-R/rail_manipulation_msgs ~/vector_ws/src/`
+4. Run `catkin_make` on your workspace
 
 ## Grab the wpi_jaco packages
 Get the `wpi_jaco` packages [repo](https://github.com/GT-RAIL/wpi_jaco)
@@ -39,13 +42,11 @@ Get the `wpi_jaco` packages [repo](https://github.com/GT-RAIL/wpi_jaco)
   - `ln -s ~/Software/wpi_jaco/wpi_jaco_wrapper/ ~/vector_ws/src/`
   - `ln -s ~/Software/wpi_jaco/jaco_sdk/ ~/vector_ws/src/`
 
-## Grab external messages
+## Grab other external messages
 
-1. RAIL_messages [repo](https://github.com/GT-RAIL/rail_manipulation_msgs)
-  - `user@computer:~/Software$ git clone https://github.com/GT-RAIL/rail_manipulation_msgs.git`
-2. Robotic Gripper [repo](https://github.com/StanleyInnovation/robotiq_85_gripper)
+1. Robotic Gripper [repo](https://github.com/StanleyInnovation/robotiq_85_gripper)
   - `user@computer:~/Software/stanley$ git clone https://github.com/StanleyInnovation/robotiq_85_gripper.git`
-3. "Install" the necessary packages
+2. "Install" the necessary packages
   - `ln -s ~/Software/rail_manipulation_msgs/ ~/vector_ws/src/`
   - `ln -s ~/Software/stanley/robotiq_85_gripper/robotiq_85_msgs/ ~/vector_ws/src/`
     - Note: We're only installing the `robotiq_85_msgs` from the robotiq_85_gripper repo
